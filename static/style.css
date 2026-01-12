@@ -1,0 +1,198 @@
+/* =========================
+   RESET BÁSICO
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+.login-page {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url("images/ChatGPT Image 11 ene 2026, 23_48_02.png") no-repeat center center fixed;
+
+    background-size: cover;
+}
+
+/* LOGIN CARD */
+.login-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    padding: 45px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+}
+
+/* LOGO */
+.logo {
+    font-size: 38px;
+    margin-bottom: 10px;
+    color: #ff9800;
+}
+
+.subtitle {
+    font-size: 15px;
+    margin-bottom: 30px;
+    color: #ffe082;
+}
+
+/* INPUTS */
+.login-card input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    border: none;
+    font-size: 15px;
+    outline: none;
+}
+
+/* BUTTON */
+.login-card button {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(45deg, #ff9800, #ff5722);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-card button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 6px 20px rgba(255, 87, 34, 0.8);
+}
+
+/* REGISTER LINK */
+.register-link {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #ffeb3b;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+body {
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(90deg, #ff9800, #ff5722);
+    padding: 25px;
+    color: white;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 32px;
+}
+
+.header p {
+    margin-top: 5px;
+    font-size: 15px;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* CONSUMO */
+.consumo-valor {
+    font-size: 48px;
+    font-weight: bold;
+    color: #ff5722;
+    margin: 20px 0;
+}
+
+/* BUTTON GENERAL */
+.btn {
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: none;
+    background: #ff9800;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn:hover {
+    background: #ff5722;
+}
+
+/* HISTORIAL */
+.historial ul {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.historial li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* LOGOUT */
+.logout {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.logout a {
+    color: #ff5722;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #777;
+    font-size: 14px;
+}
+/* =========================
+   ESTILO GRÁFICAS
+========================= */
+canvas {
+    margin-top: 20px;
+    max-height: 400px;
+}
+
+.card h2 {
+    margin-bottom: 15px;
+}

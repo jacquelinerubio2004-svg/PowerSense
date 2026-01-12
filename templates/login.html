@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>PowerSense | Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>⚡ PowerSense</h1>
+        <p>Monitoreo de Consumo Energético</p>
+
+        <form method="POST" action="/login">
+            <div class="input-group">
+                <label>Correo electrónico</label>
+                <input type="email" name="correo" placeholder="correo@ejemplo.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>Contraseña</label>
+                <input type="password" name="password" placeholder="********" required>
+            </div>
+
+            <button type="submit" class="btn">Ingresar</button>
+        </form>
+
+        <div class="links">
+            <p>¿No tienes cuenta?</p>
+            <a href="/register">Crear cuenta</a>
+        </div>
+    </div>
+
+</body>
+</html>

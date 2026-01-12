@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - PowerSense</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <div class="header">
+        <h1>⚡ PowerSense</h1>
+        <p>Monitoreo de Consumo Energético</p>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div class="container">
+
+        <!-- CARD PRINCIPAL -->
+        <div class="card">
+            <h2>Bienvenido, {{ nombre }}</h2>
+
+            <p>Consumo actual:</p>
+            <div class="consumo-valor">{{ consumo }} W</div>
+
+            <!-- ALERTA -->
+            {% if estado_alerta != "normal" %}
+                <div class="alerta {{ estado_alerta }}">
+                    {{ mensaje_alerta }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="/actualizar">
+                <button class="btn">Simular nuevo consumo</button>
+            </form>
+        </div>
+
+        <!-- CARD GRÁFICA -->
+        <div class="card">
+            <h2>Historial de Consumo</h2>
+            <canvas id="graficaConsumo"></canvas>
+        </div>
+
+        <!-- LOGOUT -->
+        <div class="logout">
+            <a href="/logout">Cerrar sesión</a>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT GRÁFICA -->
+    <script>
+        const labels = [
+            {% for c in historial %}
+                "{{ c[1] }}",
+            {% endfor %}
+        ];
+
+        const data = [
+            {% for c in historial %}
+                {{ c[0] }},
+            {% endfor %}
+        ];
+
+        const ctx = document.getElementById('graficaConsumo').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels.reverse(),
+                datasets: [{
+                    label: 'Consumo (W)',
+                    data: data.reverse(),
+                    borderColor: '#ff5722',
+                    backgroundColor: 'rgba(255, 152, 0, 0.25)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#333',
+                            font: { size: 14 }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: '#555' }
+                    },
+                    y: {
+                        ticks: { color: '#555' }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
